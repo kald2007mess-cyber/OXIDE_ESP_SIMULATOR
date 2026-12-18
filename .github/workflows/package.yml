@@ -1,0 +1,26 @@
+name: Package Unity Assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Assets/**"
+      - ".github/workflows/package.yml"
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Create import package
+        run: |
+          mkdir -p dist
+          zip -r dist/OXIDE_ESP_SIMULATOR_Assets.zip Assets
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: OXIDE_ESP_SIMULATOR_Assets
+          path: dist/OXIDE_ESP_SIMULATOR_Assets.zip
+          if-no-files-found: error
